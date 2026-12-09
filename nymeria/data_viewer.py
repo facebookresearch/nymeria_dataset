@@ -113,8 +113,8 @@ class NymeriaViewer(ViewerConfig):
         t_ns_start, t_ns_end = nymeria_dp.timespan_ns
         dt: int = int(1e9 / self.sample_fps)
         for idx, t_ns in tqdm(enumerate(range(t_ns_start, t_ns_end, dt))):
-            rr.set_time_sequence("frames", idx)
-            rr.set_time_nanos("timestamps_ns", t_ns)
+            rr.set_time("frames", sequence=idx)
+            rr.set_time("timestamps_ns", timestamp=np.datetime64(t_ns, "ns"))
 
             self.__log_synced_video(t_ns, nymeria_dp)
             self.__log_synced_poses(t_ns, nymeria_dp)
